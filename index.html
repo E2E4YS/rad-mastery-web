@@ -1,105 +1,207 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Rad Mastery — Precision 3D Radiography Training</title>
-<meta name="description" content="Rad Mastery is an educational 3D radiography simulator for tube positioning, patient setup, collimation, and exposure practice. Built for radiography education." />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          navy: { DEFAULT: '#002147', 900: '#001734', 800: '#002147', 700: '#0a2d5a' },
-          medblue: { DEFAULT: '#0056b3', 600: '#0056b3', 500: '#1e6fc7', 400: '#3a86db' },
-          slate2: { 500: '#64748b', 100: '#f1f5f9', 200: '#e2e8f0' },
-          soft: '#f8fafc',
-          line: '#e2e8f0',
-        },
-        fontFamily: {
-          sans: ['Inter', 'Montserrat', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-          mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-        },
-        boxShadow: {
-          card: '0 1px 2px rgba(15,23,42,0.04), 0 1px 1px rgba(15,23,42,0.03)',
-          cardHover: '0 12px 32px -12px rgba(0,33,71,0.18), 0 4px 10px -4px rgba(0,33,71,0.08)',
-          panel: '0 24px 60px -24px rgba(0,33,71,0.35), 0 8px 24px -12px rgba(0,33,71,0.18)',
-        },
-      }
-    }
-  };
-</script>
-
-<style>
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', Montserrat, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color: #0f172a; background: #ffffff; }
-
-  /* Tighter heading tracking for institutional feel */
-  .h-display { letter-spacing: -0.025em; }
-  .h-tight { letter-spacing: -0.015em; }
-
-  /* Section dividers */
-  .rule { background: linear-gradient(90deg, transparent 0%, #e2e8f0 12%, #e2e8f0 88%, transparent 100%); height: 1px; }
-
-  /* CTA pulse — restrained */
-  @keyframes ctaPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0.32), 0 6px 16px -6px rgba(0,33,71,0.35); }
-    50% { box-shadow: 0 0 0 10px rgba(0, 86, 179, 0.0), 0 6px 16px -6px rgba(0,33,71,0.35); }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>RadMastery: x-ray positioning simulator for radiography students</title>
+<meta name="description" content="Practice x-ray exams on your iPhone. Line up the tube, set the light field, place the marker, take the film and see what to fix. 158 exams from head to toe.">
+<link rel="canonical" href="https://radmasterysoftware.com/">
+<meta name="theme-color" content="#07090c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadMastery">
+<meta property="og:title" content="RadMastery: x-ray positioning simulator for radiography students">
+<meta property="og:description" content="Practice x-ray exams on your iPhone. Line up the tube, set the light field, place the marker, take the film and see what to fix. 158 exams from head to toe.">
+<meta property="og:url" content="https://radmasterysoftware.com/">
+<meta property="og:image" content="https://radmasterysoftware.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A hand in the light field with its x-ray, next to the words Practice x-ray exams without the x-ray room">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/hero-hand.webp" as="image" type="image/webp" fetchpriority="high">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://radmasterysoftware.com/#company",
+   "name": "Rad Mastery Software LLC",
+   "url": "https://radmasterysoftware.com/",
+   "email": "iaroslav@radmasterysoftware.com",
+   "logo": "https://radmasterysoftware.com/assets/apple-touch-icon.png",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "North Canton",
+    "addressRegion": "OH",
+    "addressCountry": "US"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "name": "RadMastery",
+   "url": "https://radmasterysoftware.com/",
+   "publisher": {
+    "@id": "https://radmasterysoftware.com/#company"
+   }
   }
-  .pulse-cta { animation: ctaPulse 2.6s ease-out infinite; }
-
-  /* Simulator preview styling */
-  .sim-frame {
-    background: linear-gradient(180deg, #021a3a 0%, #021229 100%);
-    border: 1px solid rgba(255,255,255,0.06);
-  }
-  .sim-grid {
-    background-image:
-      linear-gradient(rgba(58, 134, 219, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(58, 134, 219, 0.06) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-  .sim-grid-fine {
-    background-image:
-      linear-gradient(rgba(58, 134, 219, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(58, 134, 219, 0.05) 1px, transparent 1px);
-    background-size: 12px 12px;
-  }
-  .panel-divider { border-color: rgba(255,255,255,0.06); }
-
-  /* For accessibility — focus rings */
-  a:focus-visible, button:focus-visible { outline: 2px solid #0056b3; outline-offset: 2px; border-radius: 6px; }
-
-  /* Reduce motion */
-  @media (prefers-reduced-motion: reduce) {
-    .pulse-cta { animation: none; }
-    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  }
-
-  /* Hide scrollbar inside sim panels */
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { scrollbar-width: none; }
-</style>
-
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
-
+ ]
+}</script>
+<script src="site.js" defer></script>
 </head>
-<body class="bg-white text-slate-900">
-  <div id="root"></div>
+<body class="home">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="nav">
+  <a class="brand" href="#main"><img src="assets/icon.webp" alt="" width="34" height="34">RadMastery</a>
+  <nav aria-label="Main"><a href="#exams">Exams</a><a class="wide" href="#teachers">For teachers</a><a href="support/">Support</a></nav>
+</header>
+<main id="main">
 
-  <script type="text/babel" src="src/icons.jsx"></script>
-  <script type="text/babel" src="src/sim-hero.jsx"></script>
-  <script type="text/babel" src="src/sim-large.jsx"></script>
-  <script type="text/babel" src="src/sections.jsx"></script>
-  <script type="text/babel" src="src/app.jsx"></script>
+<section class="hero">
+  <div class="copy">
+    <h1>Practice <span class="nb">x-ray</span> exams without the <span class="nb">x-ray</span> room.</h1>
+    <p>RadMastery is a simulator for radiography students. Line up the tube, set the light field, place your marker and expose. Then see what to fix.</p>
+    <div class="cta">
+      <a class="btn main" href="mailto:iaroslav@radmasterysoftware.com?subject=Tell%20me%20when%20RadMastery%20is%20out">Email me when it's out</a>
+      <button class="btn quiet" type="button" id="watch">Watch the video</button>
+    </div>
+    <p class="status">Coming to the App Store for iPhone.</p>
+  </div>
+  <div class="pit">
+    <p class="hint">Drag the light over the hand</p>
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="A hand on the detector. Move the light with your finger, the mouse or the arrow keys to see the bones.">
+      <img src="assets/hero-hand.webp" alt="Left hand flat on the detector inside the light field" width="2400" height="1675" fetchpriority="high">
+      <div class="film"><img src="assets/hero-film.webp" alt="X-ray of the same hand" width="2400" height="1675"></div>
+      <div class="win"></div>
+      <div class="flash" id="flash"></div>
+    </div>
+  </div>
+  <div class="hud"><span><b>PA hand</b><span>60 kVp, 1.6 mAs, 40 in</span></span><button class="btn quiet" type="button" id="expose">Expose</button></div>
+</section>
+
+<section class="box" id="feedback">
+  <div class="wrap">
+    <div>
+      <h2><span>Take the film.</span> <span>See the mistake.</span> <span>Fix it.</span></h2>
+      <p class="lead">This hand was turned a little, and that cost 25 points. The app names the mistake, hangs your film next to the correct one and tells you what to change.</p>
+    </div>
+    <div class="plate">
+      <img class="before" src="assets/hand-turned.webp" alt="X-ray of a turned hand. The bones of the palm overlap." width="1240" height="1468" loading="lazy">
+      <img class="after" src="assets/hand-flat.webp" alt="" width="1240" height="1468" loading="lazy" decoding="sync">
+      <div class="note" aria-live="polite">
+        <div class="score"><span id="num">75</span><small>of 100</small></div>
+        <strong id="why">The hand is not turned right</strong>
+        <p id="how">The thumb side of the hand is off the detector.</p>
+        <button class="btn blue" type="button" id="fix">Turn the palm flat</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exams" id="exams">
+  <div class="wrap head">
+    <h2>158 exams, head to toe</h2>
+    <p>Every film here was taken in the simulator. None shows a real person. Yours is calculated from your own setup, so when the angle is wrong, the film looks wrong too.</p>
+  </div>
+  <div class="wall">
+    <figure><img src="assets/film-Skull_Lateral.webp" alt="" width="800" height="600" fetchpriority="low" decoding="async"><figcaption>Skull, lateral</figcaption></figure>
+    <figure><img src="assets/film-ChestPA.webp" alt="" width="659" height="800" fetchpriority="low" decoding="async"><figcaption>Chest, PA</figcaption></figure>
+    <figure><img src="assets/film-Shoulder_Grashey.webp" alt="" width="800" height="711" fetchpriority="low" decoding="async"><figcaption>Shoulder, Grashey</figcaption></figure>
+    <figure><img src="assets/film-CervicalSpine_Lateral.webp" alt="" width="560" height="800" fetchpriority="low" decoding="async"><figcaption>Cervical spine, lateral</figcaption></figure>
+    <figure><img src="assets/film-PelvisAP.webp" alt="" width="800" height="659" fetchpriority="low" decoding="async"><figcaption>Pelvis, AP</figcaption></figure>
+    <figure><img src="assets/film-HandOblique.webp" alt="" width="487" height="800" fetchpriority="low" decoding="async"><figcaption>Hand, oblique</figcaption></figure>
+    <figure><img src="assets/film-Knee_Lateral.webp" alt="" width="673" height="800" fetchpriority="low" decoding="async"><figcaption>Knee, lateral</figcaption></figure>
+    <figure><img src="assets/film-FootLateral.webp" alt="" width="800" height="613" fetchpriority="low" decoding="async"><figcaption>Foot, lateral</figcaption></figure>
+    <figure><img src="assets/film-ContrastEnema_PA.webp" alt="" width="659" height="800" fetchpriority="low" decoding="async"><figcaption>Barium enema, PA</figcaption></figure>
+    <figure><img src="assets/film-Ankle_APMortise.webp" alt="" width="700" height="800" fetchpriority="low" decoding="async"><figcaption>Ankle, mortise</figcaption></figure>
+    <figure><img src="assets/film-ThoracicSpine_Lateral.webp" alt="" width="518" height="800" fetchpriority="low" decoding="async"><figcaption>Thoracic spine, lateral</figcaption></figure>
+    <figure><img src="assets/film-Elbow_Lateral.webp" alt="" width="800" height="800" fetchpriority="low" decoding="async"><figcaption>Elbow, lateral</figcaption></figure>
+    <figure><img src="assets/film-Skull_PAAxial_Caldwell.webp" alt="" width="536" height="800" fetchpriority="low" decoding="async"><figcaption>Skull, Caldwell</figcaption></figure>
+    <figure><img src="assets/film-UpperGI_RAO.webp" alt="" width="629" height="800" fetchpriority="low" decoding="async"><figcaption>Upper GI, RAO</figcaption></figure>
+    <figure><img src="assets/film-Hip_AP_Unilateral.webp" alt="" width="667" height="800" fetchpriority="low" decoding="async"><figcaption>Hip, AP</figcaption></figure>
+    <figure><img src="assets/film-Wrist_PA.webp" alt="" width="602" height="602" fetchpriority="low" decoding="async"><figcaption>Wrist, PA</figcaption></figure>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="wrap">
+    <h2>From the order to the film</h2>
+    <ol>
+      <li><img src="assets/app-order.webp" alt="App screen: a doctor's order for three views of the left hand, with the reason and the patient's name" width="1600" height="738" loading="lazy"><h3>Read the order</h3><p>Who is the patient, which views, and why. You have five minutes for each view.</p></li>
+      <li><img src="assets/app-setup.webp" alt="App screen: the hand on the detector with the light field, a blue marker and the setup controls" width="1600" height="738" loading="lazy"><h3>Set up the exam</h3><p>Turn the hand, aim the light and place your marker. Then choose kVp and mAs at the console.</p></li>
+      <li><img src="assets/app-result.webp" alt="App screen: your film next to the correct film, 75 of 100 points, with the advice to turn the palm down until it lies flat" width="1600" height="738" loading="lazy"><h3>Compare your film</h3><p>Yours hangs next to the correct one. Repeat the exam as often as you like, there is no radiation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="free" id="free">
+  <div class="wrap row">
+    <div class="txt">
+      <h2>Four exams will be free</h2>
+      <p>The app will be free to download, with PA hand, oblique hand, lateral hand and PA chest open for everyone. A plan will open the other 154. Prices come with the release.</p>
+      <div class="cta"><a class="btn main" href="mailto:iaroslav@radmasterysoftware.com?subject=Tell%20me%20when%20RadMastery%20is%20out">Email me when it's out</a></div>
+    </div>
+    <div class="four">
+      <figure><img src="assets/film-HandPA.webp" alt="" width="661" height="800" fetchpriority="low" decoding="async"><figcaption>Hand, PA</figcaption></figure>
+      <figure><img src="assets/film-HandOblique.webp" alt="" width="487" height="800" fetchpriority="low" decoding="async"><figcaption>Hand, oblique</figcaption></figure>
+      <figure><img src="assets/film-HandLateral.webp" alt="" width="509" height="800" fetchpriority="low" decoding="async"><figcaption>Hand, lateral</figcaption></figure>
+      <figure><img src="assets/film-ChestPA.webp" alt="" width="659" height="800" fetchpriority="low" decoding="async"><figcaption>Chest, PA</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="teach" id="teachers">
+  <div class="wrap">
+    <h2>Do you teach radiography?</h2>
+    <div>
+      <p>Show a setup in class without booking a room. Let students repeat it at home before they come to the lab. Tell us about your program, we would like to hear what you need.</p>
+      <a class="btn" href="mailto:iaroslav@radmasterysoftware.com?subject=RadMastery%20for%20our%20program">Write to us</a>
+    </div>
+  </div>
+</section>
+
+<section class="small">
+  <div class="wrap">
+    <div>
+      <h2>For training, not for diagnosis</h2>
+      <p>RadMastery is an educational tool. The patients are not real. Do not use it to diagnose or treat anyone, or to choose the exposure for a real patient. It does not replace your classes, your clinical training or the rules of your workplace.</p>
+    </div>
+    <details>
+      <summary>Credits for the 3D bones in these pictures</summary>
+      <p>The patient model is built from licensed and openly licensed parts. The bones were changed to fit our patient. The authors have not endorsed this app.</p>
+      <ul>
+        <li>Skull and jaw · kbrowne · NIH 3D · CC BY 4.0 · Adapted. <a href="https://3d.nih.gov/entries/3DPX-012260">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Skull inside and sinuses · Courtesy of the U.S. National Library of Medicine · Adapted. <a href="https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Male-Images/radiological/">Source</a>, <a href="https://www.nlm.nih.gov/databases/download/terms_and_conditions.html">license</a></li>
+        <li>Foot bones · My Segmenter · NIH 3D · CC BY 4.0 · Adapted. <a href="https://3d.nih.gov/entries/3DPX-016821">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Spine bones (C1 to L5) · My Segmenter · NIH 3D · CC BY 4.0 · Adapted. <a href="https://3d.nih.gov/entries/3DPX-016835">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Sacrum and tailbone · My Segmenter · NIH 3D · CC BY 4.0 · Adapted. <a href="https://3d.nih.gov/entries/3DPX-016830">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Ribs and breastbone · My Segmenter · NIH 3D · CC BY 4.0 · Adapted. <a href="https://3d.nih.gov/entries/3DPX-016836">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Hip bones · My Segmenter · NIH 3D · CC BY 4.0 · Adapted. <a href="https://3d.nih.gov/entries/3DPX-016829">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Upper thigh bone · My Segmenter · NIH 3D · CC BY 4.0 · Adapted. <a href="https://3d.nih.gov/entries/3DPX-016822">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Knee bone ends · Askhatova et al. · Zenodo · CC BY 4.0 · Adapted. <a href="https://doi.org/10.5281/zenodo.25245227">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Tibia and fibula · Keast, Bonacci and Fox · CC BY 4.0 · Adapted. <a href="https://doi.org/10.6084/m9.figshare.20454462.v4">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Shoulder blades and collarbones · BodyParts3D · CC BY 4.0 · Adapted. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Arm, wrist and hand bones · BodyParts3D · CC BY 4.0 · Adapted. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+        <li>Talus and calcaneus, shape reference · BodyParts3D · CC BY 4.0. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">Source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><strong>Rad Mastery Software LLC</strong><br>North Canton, Ohio, USA<br><a href="mailto:iaroslav@radmasterysoftware.com">iaroslav@radmasterysoftware.com</a></p>
+    <p>Training simulator, not a medical device.<br>© 2026 Rad Mastery Software LLC</p>
+    <nav aria-label="More pages"><a href="support/">Support</a><a href="privacy/">Privacy</a></nav>
+  </div>
+</footer>
+<dialog class="video" id="video" aria-label="App video">
+  <video src="assets/app-video.mp4" poster="assets/app-video-poster.webp" controls playsinline muted preload="none" width="1280" height="590"></video>
+  <button type="button">Close</button>
+</dialog>
 </body>
 </html>
